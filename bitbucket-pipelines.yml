@@ -1,0 +1,101 @@
+image: node:22
+
+definitions:
+  caches:
+    npm: ~/.npm
+
+pipelines:
+  branches:
+    release_internal:
+      - step:
+          name: Deploy Dev Server
+          caches:
+            - npm
+          script:
+            - apt-get update
+            - apt-get install -y --no-install-recommends openssh-client tar
+            - mkdir -p ~/.ssh
+            - echo "$EC2_SSH_KEY_INTERNAL" | base64 -d > ~/.ssh/bitbucket_deploy_key
+            - chmod 600 ~/.ssh/bitbucket_deploy_key
+            - cat ~/.ssh/bitbucket_deploy_key
+            - ssh-keyscan -H "$EC2_INTERNAL_HOST" >> ~/.ssh/known_hosts
+            - npm ci
+            - npm run lint || echo "Linting issues found but continuing..."
+            - npm run build
+            - tar -czf build.tar.gz dist package.json package-lock.json ecosystem.config.cjs
+            - scp -i ~/.ssh/bitbucket_deploy_key -o StrictHostKeyChecking=yes build.tar.gz "$EC2_USERNAME@$EC2_INTERNAL_HOST:/home/$EC2_USERNAME/projects/EasyElevate-Backend/build.tar.gz"
+            - |
+              ssh -i ~/.ssh/bitbucket_deploy_key -o StrictHostKeyChecking=yes "$EC2_USERNAME@$EC2_INTERNAL_HOST" bash -s -- "$EC2_USERNAME" <<'EOF'
+              set -euo pipefail
+
+              USERNAME="$1"
+
+              cd "/home/${USERNAME}/projects/EasyElevate-Backend"
+
+              echo "Unpacking tar file..."
+              tar -xzf build.tar.gz
+
+              echo "Cleaning up tar..."
+              rm -f build.tar.gz
+
+              echo "Fixing permissions (artifacts only)..."
+              chmod -R 755 dist
+
+              echo "Installing dependencies..."
+              npm install
+
+              echo "Checking PM2 process status..."
+              if pm2 describe "easy-score" > /dev/null 2>&1; then
+                pm2 reload ecosystem.config.cjs --env internal
+              else
+                pm2 start ecosystem.config.cjs --env internal
+              fi
+
+              pm2 save
+              pm2 list
+              EOF
+
+    release_uat:
+      - step:
+          name: Deploy UAT Server
+          caches:
+            - npm
+          script:
+            - apt-get update
+            - apt-get install -y --no-install-recommends openssh-client tar
+            - mkdir -p ~/.ssh
+            - echo "$EC2_SSH_KEY_UAT" | base64 -d > ~/.ssh/bitbucket_deploy_key
+            - chmod 600 ~/.ssh/bitbucket_deploy_key
+            - ssh-keyscan -H "$EC2_UAT_HOST" >> ~/.ssh/known_hosts
+            - npm ci
+            - npm run lint || echo "Linting issues found but continuing..."
+            - npm run build
+            - tar -czf build.tar.gz dist package.json package-lock.json ecosystem.config.cjs
+            - scp -i ~/.ssh/bitbucket_deploy_key -o StrictHostKeyChecking=yes build.tar.gz "$EC2_USERNAME@$EC2_UAT_HOST:/home/$EC2_USERNAME/projects/EasyElevate-Backend/build.tar.gz"
+            - |
+              ssh -i ~/.ssh/bitbucket_deploy_key -o StrictHostKeyChecking=yes "$EC2_USERNAME@$EC2_UAT_HOST" bash -s -- "$EC2_USERNAME" <<'EOF'
+              set -euo pipefail
+
+              USERNAME="$1"
+
+              cd "/home/${USERNAME}/projects/EasyElevate-Backend"
+
+              echo "Unpacking tar file..."
+              tar -xzf build.tar.gz
+
+              echo "Cleaning up tar..."
+              rm -f build.tar.gz
+
+              echo "Fixing permissions (artifacts only)..."
+              chmod -R 755 dist
+
+              echo "Checking PM2 process status..."
+              if pm2 describe "easy-score" > /dev/null 2>&1; then
+                pm2 reload ecosystem.config.cjs --env uat
+              else
+                pm2 start ecosystem.config.cjs --env uat
+              fi
+
+              pm2 save
+              pm2 list
+              EOF

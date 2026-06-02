@@ -1,0 +1,25 @@
+mode,school,curriculum,grade,division,subject,title,topic,duration,academicYearFrom,academicYearTo
+Quick Quiz,LOCAL,CBSE,2,B,English,English Quick Quiz Mar W1,Grammar,15,2025-04-01,2026-03-31
+Unit Test,LOCAL,CBSE,2,B,English,English Unit Quiz Mar W1,Grammar & Comprehension,30,2025-04-01,2026-03-31
+Practice Mode,LOCAL,CBSE,2,B,English,English Practice Mar W1,Grammar & Comprehension,45,2025-04-01,2026-03-31
+Quick Quiz,LOCAL,CBSE,2,B,Mathematics,Mathematics Quick Quiz Mar W1,Numbers,15,2025-04-01,2026-03-31
+Unit Test,LOCAL,CBSE,2,B,Mathematics,Mathematics Unit Quiz Mar W1,Numbers & Operations,30,2025-04-01,2026-03-31
+Practice Mode,LOCAL,CBSE,2,B,Mathematics,Mathematics Practice Mar W1,Numbers & Operations,45,2025-04-01,2026-03-31
+Quick Quiz,LOCAL,CBSE,2,B,Science,Science Quick Quiz Mar W1,Living World,15,2025-04-01,2026-03-31
+Unit Test,LOCAL,CBSE,2,B,Science,Science Unit Quiz Mar W1,Plants & Animals,30,2025-04-01,2026-03-31
+Practice Mode,LOCAL,CBSE,2,B,Science,Science Practice Mar W1,Plants & Animals,45,2025-04-01,2026-03-31
+Quick Quiz,LOCAL,CBSE,2,B,Social Studies,Social Studies Quick Quiz Mar W1,Community,15,2025-04-01,2026-03-31
+Unit Test,LOCAL,CBSE,2,B,Social Studies,Social Studies Unit Quiz Mar W1,Our World,30,2025-04-01,2026-03-31
+Practice Mode,LOCAL,CBSE,2,B,Social Studies,Social Studies Practice Mar W1,Our World,45,2025-04-01,2026-03-31
+Quick Quiz,LOCAL,CBSE,3,A,English,English Quick Quiz Mar W1,Grammar,15,2025-04-01,2026-03-31
+Unit Test,LOCAL,CBSE,3,A,English,English Unit Quiz Mar W1,Grammar & Comprehension,30,2025-04-01,2026-03-31
+Practice Mode,LOCAL,CBSE,3,A,English,English Practice Mar W1,Grammar & Comprehension,45,2025-04-01,2026-03-31
+Quick Quiz,LOCAL,CBSE,3,A,Mathematics,Mathematics Quick Quiz Mar W1,Numbers,15,2025-04-01,2026-03-31
+Unit Test,LOCAL,CBSE,3,A,Mathematics,Mathematics Unit Quiz Mar W1,Numbers & Operations,30,2025-04-01,2026-03-31
+Practice Mode,LOCAL,CBSE,3,A,Mathematics,Mathematics Practice Mar W1,Numbers & Operations,45,2025-04-01,2026-03-31
+Quick Quiz,LOCAL,CBSE,3,A,Science,Science Quick Quiz Mar W1,Living World,15,2025-04-01,2026-03-31
+Unit Test,LOCAL,CBSE,3,A,Science,Science Unit Quiz Mar W1,Plants & Animals,30,2025-04-01,2026-03-31
+Practice Mode,LOCAL,CBSE,3,A,Science,Science Practice Mar W1,Plants & Animals,45,2025-04-01,2026-03-31
+Quick Quiz,LOCAL,CBSE,3,A,Social Studies,Social Studies Quick Quiz Mar W1,Community,15,2025-04-01,2026-03-31
+Unit Test,LOCAL,CBSE,3,A,Social Studies,Social Studies Unit Quiz Mar W1,Our World,30,2025-04-01,2026-03-31
+Practice Mode,LOCAL,CBSE,3,A,Social Studies,Social Studies Practice Mar W1,Our World,45,2025-04-01,2026-03-31

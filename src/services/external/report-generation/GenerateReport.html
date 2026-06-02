@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weekly Progress Report</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        background-color: #ffffff;
+      }
+
+      .page {
+        padding: 30px;
+        min-height: 1083px; /* A4 height in points */
+        position: relative;
+      }
+
+      /* Add top margin to second page and subsequent pages */
+      .page:nth-child(n + 2) {
+        padding-top: 50px;
+      }
+
+      .header {
+        background-color: #7959f7;
+        padding: 3px 15px;
+        margin-bottom: 20px;
+        margin-left: -30px;
+        margin-right: -30px;
+        margin-top: -30px;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        flex: 1;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .logo {
+        width: 70px;
+        height: 70px;
+        margin-right: 12px;
+        object-fit: contain;
+      }
+
+      .header-text-orange {
+        color: #ffa500;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .header-text-small {
+        color: #ffffff;
+        font-size: 12px;
+      }
+
+      .school-icon {
+        font-size: 22px;
+        margin-right: 8px;
+      }
+
+      .school-name {
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .section {
+        margin-bottom: 15px;
+      }
+
+      .title-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+      }
+
+      .main-title {
+        font-size: 34px;
+        font-weight: bold;
+        color: #7959f7;
+      }
+
+      .report-button {
+        display: flex;
+        align-items: center;
+        background-color: #e6e1ff;
+        padding: 8px 12px;
+        border-radius: 6px;
+        gap: 8px;
+      }
+
+      .report-icon {
+        font-size: 16px;
+      }
+
+      .report-button-text {
+        font-size: 14px;
+        color: #7959f7;
+        font-weight: bold;
+      }
+
+      .info-cards-wrapper {
+        background-color: #edf0f2;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 15px;
+        margin-bottom: 20px;
+      }
+
+      .info-cards-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .info-card {
+        flex: 1;
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 5px 15px 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+      }
+
+      .info-card-week {
+        flex: 2;
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 5px 15px 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+      }
+
+      .info-card-icon {
+        width: 24px;
+        height: 24px;
+        margin-top: -14px;
+        margin-bottom: 4px;
+        object-fit: contain;
+      }
+
+      .info-card-title,
+      .info-card-week-title {
+        font-size: 11px;
+        font-weight: bold;
+        color: #333333;
+        margin-bottom: 2px;
+        text-align: center;
+      }
+
+      .info-card-value,
+      .info-card-week-value {
+        font-size: 11px;
+        color: #333333;
+        text-align: center;
+      }
+
+      .section-banner {
+        background-color: #ffdd59;
+        border-radius: 8px;
+        padding: 10px 15px;
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        gap: 10px;
+      }
+
+      .section-banner-icon {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+      }
+
+      .section-banner-text {
+        font-size: 16px;
+        font-weight: bold;
+        color: #000000;
+      }
+
+      .metric-cards-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+        margin-top: 15px;
+        margin-bottom: 0;
+      }
+
+      .metric-card-purple {
+        flex: 1;
+        background-color: #e6e1ff;
+        border-radius: 8px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .metric-card-yellow {
+        flex: 1;
+        background-color: #fcfae8;
+        border: 1px solid #ffde59;
+        border-radius: 8px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .metric-card-label {
+        font-size: 12px;
+        color: #333333;
+        margin-bottom: 8px;
+        text-align: center;
+      }
+
+      .metric-card-value-purple {
+        font-size: 22px;
+        font-weight: bold;
+        color: #7959f7;
+        text-align: center;
+      }
+
+      .metric-card-value-yellow {
+        font-size: 22px;
+        font-weight: bold;
+        color: #ffa500;
+        text-align: center;
+      }
+
+      .status-card {
+        background-color: #fcfae8;
+        border: 1px solid #ffde59;
+        border-radius: 8px;
+        padding: 30px 25px;
+        margin-top: 5px;
+        min-height: 160px;
+      }
+
+      .status-indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        gap: 8px;
+      }
+
+      .status-star-icon {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+      }
+
+      .status-text {
+        font-size: 18px;
+        font-weight: bold;
+        color: #ffa500;
+        text-align: center;
+      }
+
+      .status-remarks {
+        font-size: 15px;
+        color: #333333;
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      .table {
+        margin-top: 10px;
+        border: 0.5px solid #dedcdc;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .table-header-row {
+        display: flex;
+        background-color: #f9f9f9;
+      }
+
+      .table-row,
+      .table-row-even,
+      .table-row-alternate {
+        display: flex;
+      }
+
+      .table-row-alternate {
+        background-color: #f9f9f9;
+      }
+
+      .table-row-even {
+        background-color: #ffffff;
+      }
+
+      .table-header-cell,
+      .table-header-cell-first,
+      .table-header-cell-last {
+        width: 20%;
+        font-size: 13px;
+        font-weight: bold;
+        border-bottom: 0.5px solid #dedcdc;
+        padding: 12px 8px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+      }
+
+      .table-header-cell-first {
+        border-left: 0.5px solid #dedcdc;
+      }
+
+      .table-cell,
+      .table-cell-first,
+      .table-cell-last-row,
+      .table-cell-first-last-row {
+        width: 20%;
+        font-size: 15px;
+        border-right: 0.5px solid #dedcdc;
+        border-bottom: 0.5px solid #dedcdc;
+        padding: 12px 8px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .table-cell-first {
+        border-left: 0.5px solid #dedcdc;
+        justify-content: flex-start;
+      }
+
+      .table-cell-first-last-row {
+        border-left: 0.5px solid #dedcdc;
+        justify-content: flex-start;
+      }
+
+      .table-cell-last-row {
+        border-bottom: none;
+      }
+
+      .table-cell-first-last-row {
+        border-bottom: none;
+      }
+
+      .change-positive {
+        width: 20%;
+        color: #22c55e;
+        font-size: 15px;
+        border-right: 0.5px solid #dedcdc;
+        border-bottom: 0.5px solid #dedcdc;
+        padding: 12px 8px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .change-negative {
+        width: 20%;
+        color: #ef4444;
+        font-size: 15px;
+        border-right: 0.5px solid #dedcdc;
+        border-bottom: 0.5px solid #dedcdc;
+        padding: 12px 8px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .change-positive-last-row {
+        width: 20%;
+        color: #22c55e;
+        font-size: 15px;
+        border-right: 0.5px solid #dedcdc;
+        border-bottom: none;
+        padding: 12px 8px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .change-negative-last-row {
+        width: 20%;
+        color: #ef4444;
+        font-size: 15px;
+        border-right: 0.5px solid #dedcdc;
+        border-bottom: none;
+        padding: 12px 8px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .status-cell,
+      .status-cell-last-row {
+        width: 20%;
+        font-size: 15px;
+        padding: 12px 8px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+      }
+
+      .status-cell {
+        border-bottom: 0.5px solid #dedcdc;
+      }
+
+      .status-badge-container {
+        display: flex;
+        align-items: center;
+        padding: 4px 8px;
+        border-radius: 4px;
+      }
+
+      .status-badge-positive {
+        background-color: #ecf9f2;
+      }
+
+      .status-badge-negative {
+        background-color: #fff0f4;
+      }
+
+      .status-bullet {
+        width: 4px;
+        height: 4px;
+        border-radius: 2px;
+        margin-right: 6px;
+      }
+
+      .status-bullet-positive {
+        background-color: #16a34a;
+      }
+
+      .status-bullet-negative {
+        background-color: #dc2626;
+      }
+
+      .status-badge-text-positive {
+        color: #16a34a;
+        font-size: 15px;
+      }
+
+      .status-badge-text-negative {
+        color: #dc2626;
+        font-size: 15px;
+      }
+
+      .activity-section {
+        margin-top: 10px;
+        margin-bottom: 30px;
+      }
+
+      .subject-banner {
+        background-color: #fff0f4;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .subject-banner-positive {
+        background-color: #ebfaf0 !important;
+      }
+
+      .subject-banner-icon {
+        font-size: 18px;
+      }
+
+      .subject-banner-text {
+        font-size: 16px;
+        font-weight: bold;
+        color: #ec4899;
+      }
+
+      .subject-banner-text-positive {
+        font-size: 16px;
+        font-weight: bold;
+        color: #16a34a;
+      }
+
+      .subject-banner-separator {
+        width: 1px;
+        height: 16px;
+        background-color: #ec4899;
+      }
+
+      .subject-banner-separator-positive {
+        background-color: #16a34a;
+      }
+
+      .subject-banner-change {
+        font-size: 16px;
+        color: #ec4899;
+      }
+
+      .subject-banner-change-positive {
+        font-size: 16px;
+        color: #16a34a;
+      }
+
+      .activity-table {
+        margin-top: 10px;
+        margin-bottom: 35px;
+        border: 0.5px solid #dedcdc;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .activity-table-header-row {
+        display: flex;
+        background-color: #f9f9f9;
+      }
+
+      .activity-table-row,
+      .activity-table-row-even,
+      .activity-table-row-alternate {
+        display: flex;
+      }
+
+      .activity-table-row-alternate {
+        background-color: #f9f9f9;
+      }
+
+      .activity-table-row-even {
+        background-color: #ffffff;
+      }
+
+      .activity-table-header-cell,
+      .activity-table-header-cell-first,
+      .activity-table-header-cell-last {
+        font-size: 13px;
+        font-weight: bold;
+        border: 0.5px solid #dedcdc;
+        padding: 12px 8px;
+        min-height: 40px;
+        width: 25%;
+        display: flex;
+        align-items: center;
+      }
+
+      .activity-table-cell,
+      .activity-table-cell-last,
+      .activity-table-cell-last-row,
+      .activity-table-cell-last-last-row {
+        font-size: 15px;
+        border-right: 0.5px solid #dedcdc;
+        border-bottom: 0.5px solid #dedcdc;
+        padding: 12px 8px;
+        min-height: 40px;
+        width: 25%;
+        display: flex;
+        align-items: center;
+      }
+
+      .activity-table-cell-last-row {
+        border-bottom: none;
+      }
+
+      .activity-table-cell-last-last-row {
+        border-bottom: none;
+        border-right: none;
+      }
+
+      .activity-mode-cell-merged,
+      .activity-mode-cell-merged-last {
+        font-size: 15px;
+        font-weight: bold;
+        border-left: 0.5px solid #dedcdc;
+        border-right: 0.5px solid #dedcdc;
+        border-top: 0.5px solid #dedcdc;
+        border-bottom: 0.5px solid #dedcdc;
+        padding: 12px 8px;
+        width: 25%;
+        min-height: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .activity-mode-cell-merged {
+        border-bottom: none;
+      }
+
+      .activity-mode-cell-merged-last {
+        border-bottom: none;
+      }
+
+      .activity-mode-cell-merged-daily-practice {
+        background-color: #fefce8;
+        color: #f59e0b;
+      }
+
+      .activity-mode-cell-merged-unit-test {
+        background-color: #ecf9f2;
+        color: #16a34a;
+      }
+
+      .activity-mode-cell-merged-practice-mode {
+        background-color: #f3e8ff;
+        color: #9333ea;
+      }
+
+      .activity-mode-cell-empty,
+      .activity-mode-cell-empty-last {
+        font-size: 13px;
+        border-left: 0.5px solid #dedcdc;
+        border-right: 0.5px solid #dedcdc;
+        border-top: none;
+        border-bottom: 0.5px solid #dedcdc;
+        padding: 12px 8px;
+        width: 25%;
+        min-height: 40px;
+      }
+
+      .activity-mode-cell-empty-last {
+        border-bottom: none;
+      }
+
+      .activity-quiz-name-container {
+        display: flex;
+        align-items: center;
+      }
+
+      .activity-subject-chip {
+        background-color: #edf0f2;
+        color: #333333;
+        font-size: 12px;
+        border-radius: 6px;
+        padding: 2px 6px;
+        margin-right: 6px;
+        white-space: nowrap;
+      }
+
+      .activity-bullet {
+        width: 4px;
+        height: 4px;
+        border-radius: 2px;
+        background-color: #333333;
+        margin-right: 6px;
+      }
+
+      .page-break-before {
+        page-break-before: always !important;
+        break-before: page !important;
+        height: 0;
+        margin: 0;
+        padding: 0;
+        display: block;
+      }
+
+      .footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: #7959f7;
+        padding: 3px 15px;
+        margin-left: -30px;
+        margin-right: -30px;
+        margin-bottom: 0;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .footer-text {
+        font-size: 12px;
+        color: #ffffff;
+        margin-right: 30px;
+      }
+
+      /* Add @page rule for A4 size */
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      /* Enhanced page break rules - apply to all media, not just print */
+      .activity-section {
+        margin-top: 10px;
+        margin-bottom: 15px;
+      }
+
+      .activity-table {
+        margin-top: 10px;
+        border: 0.5px solid #dedcdc;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .subject-banner {
+        background-color: #fff0f4;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      /* Prevent rows from breaking */
+      .activity-table-row,
+      .activity-table-row-even,
+      .activity-table-row-alternate {
+        display: flex;
+      }
+
+      /* Enhanced print media query */
+      @media print {
+        @page {
+          size: A4;
+          margin: 0;
+        }
+
+        body {
+          margin: 0;
+          padding: 0;
+        }
+
+        .page {
+          page-break-after: always;
+        }
+
+        /* Add top margin to second page and subsequent pages in print */
+        .page:nth-child(n + 2) {
+          padding-top: 50px;
+        }
+
+        .page:last-child {
+          page-break-after: auto;
+        }
+
+        .page-break-before {
+          page-break-before: always !important;
+          break-before: page !important;
+          height: 0 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          display: block !important;
+        }
+
+        /* Force page breaks before activity sections that would overflow */
+
+        /* Keep banner and table together */
+        .subject-banner + .activity-table {
+          page-break-before: avoid !important;
+          break-before: avoid !important;
+        }
+
+        /* Ensure sections don't break across pages */
+        .activity-section {
+          display: block;
+        }
+
+        .subject-banner {
+          page-break-after: avoid !important;
+          break-after: avoid !important;
+        }
+
+        .subject-banner-positive {
+          background-color: #ebfaf0 !important;
+        }
+
+        /* If a section is too large, allow page break before it */
+        .activity-section:not(:first-child) {
+          page-break-before: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- Header -->
+      <div class="header">
+        <div class="header-left">
+          <img src="{{logoUrl}}" alt="Logo" class="logo" />
+          <div>
+            <div style="display: flex; align-items: center">
+              <span class="header-text-orange">All-in-One </span>
+              <span class="header-text-small"
+                >Operating System for Schools</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+          <img src="{{schoolIconUrl}}" alt="" class="school-icon" style="width:22px;height:22px;object-fit:contain;flex-shrink:0" />
+          <span class="school-name">{{school}}</span>
+        </div>
+      </div>
+
+      <!-- Title Section -->
+      <div class="title-section">
+        <h1 class="main-title">Ether Elevate</h1>
+        <div class="report-button">
+          <img src="{{noteIconReportButtonBase64}}" alt="" class="report-icon" style="width:18px;height:18px;object-fit:contain;flex-shrink:0" />
+          <span class="report-button-text">Weekly Progress Report</span>
+        </div>
+      </div>
+
+      <!-- Student Information -->
+      <div class="info-cards-wrapper">
+        <div class="info-cards-container">
+          <!-- Student Card -->
+          <div class="info-card">
+            <img
+              src="{{studentIconUrl}}"
+              alt="Student"
+              class="info-card-icon"
+            />
+            <div class="info-card-title">Student</div>
+            <div class="info-card-value">{{student.name}}</div>
+          </div>
+
+          <!-- Grade Card -->
+          <div class="info-card">
+            <img src="{{gradeIconUrl}}" alt="Grade" class="info-card-icon" />
+            <div class="info-card-title">Grade</div>
+            <div class="info-card-value">{{student.grade}}</div>
+          </div>
+
+          <!-- Curriculum Card -->
+          <div class="info-card">
+            <img
+              src="{{curriculumIconUrl}}"
+              alt="Curriculum"
+              class="info-card-icon"
+            />
+            <div class="info-card-title">Curriculum</div>
+            <div class="info-card-value">{{student.curriculum}}</div>
+          </div>
+
+          <!-- Week Card -->
+          <div class="info-card-week">
+            <img src="{{weekIconUrl}}" alt="Week" class="info-card-icon" />
+            <div class="info-card-week-title">Week</div>
+            <div class="info-card-week-value">{{student.week}}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- This Week at a Glance -->
+      <div class="section">
+        <div class="section-banner">
+          <img
+            src="{{starIconBase64}}"
+            alt="This week at a glance"
+            class="section-banner-icon"
+          />
+          <span class="section-banner-text">This Week at a Glance</span>
+        </div>
+
+        <!-- Metric Cards Row -->
+        <div class="metric-cards-row">
+          <!-- Time Spent Card -->
+          <div class="metric-card-purple">
+            <div class="metric-card-label">Time Spent on Platform</div>
+            <div class="metric-card-value-purple">
+              {{weekAtAGlance.timeSpent}}
+            </div>
+          </div>
+
+          <!-- Overall Average Card -->
+          <div class="metric-card-yellow">
+            <div class="metric-card-label">Overall Average</div>
+            <div class="metric-card-value-yellow">
+              {{weekAtAGlance.overallAverage}}
+            </div>
+          </div>
+
+          <!-- Quiz Streak Card -->
+          <div class="metric-card-yellow">
+            <div class="metric-card-label">Quiz Streak</div>
+            <div class="metric-card-value-yellow">
+              {{weekAtAGlance.quizStreak}}
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Card -->
+        <div class="status-card">
+          <div class="status-indicator">
+            <img
+              src="{{starIconYellowBase64}}"
+              alt="Star"
+              class="status-star-icon"
+            />
+            <span class="status-text">{{weekAtAGlance.status}}</span>
+            <img
+              src="{{starIconYellowBase64}}"
+              alt="Star"
+              class="status-star-icon"
+            />
+          </div>
+          <div class="status-remarks">{{weekAtAGlance.remarks}}</div>
+        </div>
+      </div>
+
+      <!-- Performance Snapshot -->
+      <div class="section">
+        <div class="section-banner">
+          <img
+            src="{{starIconBase64}}"
+            alt="Star"
+            class="section-banner-icon"
+          />
+          <span class="section-banner-text">Performance Snapshot</span>
+        </div>
+        <div class="table">
+          <div class="table-header-row">
+            <div class="table-header-cell-first">Subject</div>
+            <div class="table-header-cell">Last Week</div>
+            <div class="table-header-cell">Current Week</div>
+            <div class="table-header-cell">Change</div>
+            <div class="table-header-cell-last">Status</div>
+          </div>
+          {{performanceSnapshotRows}}
+        </div>
+      </div>
+    </div>
+
+    <!-- Second Page - Detailed Activity -->
+    {{detailedActivityPages}}
+
+    <!-- Footer removed - using Puppeteer footerTemplate for dynamic page numbers -->
+  </body>
+</html>
